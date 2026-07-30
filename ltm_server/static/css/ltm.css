@@ -1,0 +1,141 @@
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #0b1220;
+    color: white;
+}
+
+.topbar {
+    background: #0d47a1;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.start {
+    background: #00c853;
+    color: white;
+}
+
+.stop {
+    background: #d50000;
+    color: white;
+}
+
+#statusBox {
+    padding: 10px;
+    background: #111a2e;
+}
+
+#grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 15px;
+    padding: 15px;
+}
+
+.screenCard {
+    background: #1a2438;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #263859;
+    transition: 0.3s;
+    text-align: center;
+}
+
+.screenCard:hover {
+    border-color: #42a5f5;
+}
+
+.screenCard h3 {
+    margin: 0;
+    padding: 10px;
+    background: #16213b;
+    font-size: 18px;
+}
+
+.screenImg {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: black;
+}
+
+.fullscreenBtn {
+    margin: 12px 0 10px;
+    background: #1565c0;
+    color: white;
+}
+
+.fullscreenBtn:hover {
+    background: #1976d2;
+}
+
+.exitFullscreenBtn {
+    margin-bottom: 15px;
+    background: #d50000;
+    color: white;
+}
+
+.exitFullscreenBtn:hover {
+    background: #ff1744;
+}
+
+.screenCard:fullscreen {
+    background: black;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.screenCard:fullscreen h3 {
+    width: 100%;
+}
+
+.screenCard:fullscreen .screenImg {
+    width: 100vw;
+    height: calc(100vh - 120px);
+    object-fit: contain;
+    background: black;
+}
+
+.screenCard:fullscreen .fullscreenBtn {
+    display: none;
+}
+
+.screenCard:fullscreen .exitFullscreenBtn {
+    display: block;
+}
+
+.screenCard:-webkit-full-screen {
+    background: black;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.screenCard:-webkit-full-screen .screenImg {
+    width: 100vw;
+    height: calc(100vh - 120px);
+    object-fit: contain;
+    background: black;
+}
+
+.screenCard:-webkit-full-screen .fullscreenBtn {
+    display: none;
+}
+
+.screenCard:-webkit-full-screen .exitFullscreenBtn {
+    display: block;
+}

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Teacher Deletion - SmartLab Admin Panel</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<div class="wrapper">
+
+
+    <aside class="sidebar">
+
+
+        <div class="sidebar-header">
+            SmartLab
+        </div>
+
+
+        <ul class="sidebar-menu">
+
+
+            <li>
+                <a href="{{ url_for('dashboard') }}">
+                    Dashboard
+                </a>
+            </li>
+
+
+            <li>
+                <a href="/teacher_entry">
+                    Teacher Entry
+                </a>
+            </li>
+
+
+            <li>
+                <a href="/teacher_list">
+                    Teacher List
+                </a>
+            </li>
+
+
+            <li>
+                <a href="/active_teachers">
+                    Active Teachers
+                </a>
+            </li>
+
+
+            <li>
+                <a href="/disabled_teachers">
+                    Disabled Teachers
+                </a>
+            </li>
+
+
+            <li>
+                <a href="/teacher_deletion" class="active">
+                    Teacher Deletion
+                </a>
+            </li>
+
+
+            <li>
+                <a href="{{ url_for('logout') }}">
+                    Logout
+                </a>
+            </li>
+
+
+        </ul>
+
+
+    </aside>
+
+
+
+
+
+    <main class="main">
+
+
+
+        <div class="topbar">
+
+
+            <div class="page-title">
+                Teacher Deletion
+            </div>
+
+
+
+            <div class="top-right">
+
+
+                <div class="username">
+                    Welcome, {{ admin }}
+                </div>
+
+
+
+                <a href="{{ url_for('logout') }}"
+                   class="logout-btn">
+
+                    Logout
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+
+        <div class="content">
+
+
+
+            <div class="panel">
+
+
+                <div class="panel-title">
+
+                    Delete Teacher Account
+
+                </div>
+
+
+
+
+
+                <table class="table">
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                ID
+                            </th>
+
+                            <th>
+                                Username
+                            </th>
+
+                            <th>
+                                Full Name
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+
+                    </thead>
+
+
+
+
+
+                    <tbody>
+
+
+
+                    {% for teacher in teachers %}
+
+
+                        <tr>
+
+
+                            <td>
+                                {{ teacher.id }}
+                            </td>
+
+
+                            <td>
+                                {{ teacher.username }}
+                            </td>
+
+
+                            <td>
+                                {{ teacher.full_name }}
+                            </td>
+
+
+
+                            <td>
+
+
+                                <a href="/delete_teacher/{{ teacher.id }}"
+                                   class="btn btn-red delete-btn">
+
+                                    Delete
+
+                                </a>
+
+
+                            </td>
+
+
+                        </tr>
+
+
+
+                    {% else %}
+
+
+                        <tr>
+
+                            <td colspan="4">
+
+                                No teachers available.
+
+                            </td>
+
+                        </tr>
+
+
+                    {% endfor %}
+
+
+
+
+                    </tbody>
+
+
+
+                </table>
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+
+
+    </main>
+
+
+
+</div>
+
+
+
+
+
+<script src="{{ url_for('static', filename='js/script.js') }}">
+</script>
+
+
+</body>
+
+</html>

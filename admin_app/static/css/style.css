@@ -1,0 +1,613 @@
+/*
+==========================================================
+SmartLab Admin Panel
+Main Stylesheet
+==========================================================
+*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",sans-serif;
+}
+
+body{
+    background:#f1f5f9;
+    color:#1f2937;
+}
+
+
+/* ======================================================
+   Login
+====================================================== */
+
+.login-body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0066ff,#003f99);
+}
+
+
+.login-card{
+
+    width:400px;
+    background:white;
+
+    padding:40px;
+
+    border-radius:15px;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.25);
+
+}
+
+
+.login-title{
+
+    text-align:center;
+
+    font-size:30px;
+
+    font-weight:700;
+
+    color:#0066ff;
+
+    margin-bottom:5px;
+
+}
+
+
+.login-subtitle{
+
+    text-align:center;
+
+    color:#666;
+
+    margin-bottom:30px;
+
+}
+
+
+.form-group{
+
+    margin-bottom:20px;
+
+}
+
+
+.form-group label{
+
+    display:block;
+
+    margin-bottom:7px;
+
+    font-weight:600;
+
+}
+
+
+.form-control{
+
+    width:100%;
+
+    padding:12px;
+
+    border:
+
+    1px solid #ccc;
+
+    border-radius:8px;
+
+    font-size:15px;
+
+    outline:none;
+
+}
+
+
+.form-control:focus{
+
+    border-color:#0066ff;
+
+}
+
+
+.btn-primary{
+
+    width:100%;
+
+    padding:12px;
+
+    background:#0066ff;
+
+    color:white;
+
+    border:none;
+
+    border-radius:8px;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+}
+
+
+.btn-primary:hover{
+
+    background:#0052cc;
+
+}
+
+
+.flash{
+
+    background:#ffe2e2;
+
+    color:#b00020;
+
+    padding:12px;
+
+    border-radius:8px;
+
+    text-align:center;
+
+    margin-bottom:20px;
+
+}
+
+
+
+/* ======================================================
+   Layout
+====================================================== */
+
+
+.wrapper{
+
+    display:flex;
+
+    min-height:100vh;
+
+}
+
+
+
+.sidebar{
+
+    width:260px;
+
+    background:#0066ff;
+
+    color:white;
+
+    position:fixed;
+
+    top:0;
+
+    bottom:0;
+
+}
+
+
+
+.sidebar-header{
+
+    padding:25px;
+
+    text-align:center;
+
+    font-size:24px;
+
+    font-weight:bold;
+
+    border-bottom:
+
+    1px solid rgba(255,255,255,.2);
+
+}
+
+
+
+.sidebar-menu{
+
+    list-style:none;
+
+    padding:20px 10px;
+
+}
+
+
+
+.sidebar-menu li{
+
+    margin-bottom:8px;
+
+}
+
+
+
+.sidebar-menu a{
+
+    display:block;
+
+    padding:13px 18px;
+
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:8px;
+
+    transition:.3s;
+
+}
+
+
+
+.sidebar-menu a:hover,
+
+.sidebar-menu .active{
+
+    background:white;
+
+    color:#0066ff;
+
+}
+
+
+
+/* ======================================================
+   Main
+====================================================== */
+
+
+.main{
+
+    margin-left:260px;
+
+    width:calc(100% - 260px);
+
+}
+
+
+
+.topbar{
+
+    height:70px;
+
+    background:white;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:0 30px;
+
+    box-shadow:
+
+    0 2px 10px rgba(0,0,0,.1);
+
+}
+
+
+
+.page-title{
+
+    font-size:25px;
+
+    font-weight:700;
+
+    color:#0066ff;
+
+}
+
+
+
+.top-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+
+}
+
+
+
+.username{
+
+    font-weight:600;
+
+}
+
+
+
+.logout-btn{
+
+    background:#dc3545;
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:10px 18px;
+
+    border-radius:8px;
+
+}
+
+
+
+.logout-btn:hover{
+
+    background:#bb2d3b;
+
+}
+
+
+
+.content{
+
+    padding:30px;
+
+}
+
+
+
+/* ======================================================
+   Dashboard Cards
+====================================================== */
+
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:
+
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:20px;
+
+}
+
+
+
+.card{
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:15px;
+
+    box-shadow:
+
+    0 5px 15px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+
+
+.card:hover{
+
+    transform:translateY(-5px);
+
+}
+
+
+
+.card-title{
+
+    color:#666;
+
+    font-size:15px;
+
+}
+
+
+
+.card-value{
+
+    margin-top:10px;
+
+    font-size:40px;
+
+    font-weight:bold;
+
+    color:#0066ff;
+
+}
+
+
+
+/* ======================================================
+   Panels
+====================================================== */
+
+
+.panel{
+
+    margin-top:30px;
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:15px;
+
+    box-shadow:
+
+    0 5px 15px rgba(0,0,0,.08);
+
+}
+
+
+
+.panel-title{
+
+    color:#0066ff;
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    margin-bottom:15px;
+
+}
+
+
+
+.activity{
+
+    color:#666;
+
+}
+
+
+
+/* ======================================================
+   Tables
+====================================================== */
+
+
+.table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    background:white;
+
+    border-radius:10px;
+
+    overflow:hidden;
+
+}
+
+
+
+.table th{
+
+    background:#0066ff;
+
+    color:white;
+
+    padding:14px;
+
+    text-align:left;
+
+}
+
+
+
+.table td{
+
+    padding:14px;
+
+    border-bottom:1px solid #eee;
+
+}
+
+
+
+.table tr:hover{
+
+    background:#f5f9ff;
+
+}
+
+
+
+/* ======================================================
+   Buttons
+====================================================== */
+
+
+.btn{
+
+    padding:10px 18px;
+
+    border:none;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+}
+
+
+
+.btn-green{
+
+    background:#198754;
+
+    color:white;
+
+}
+
+
+
+.btn-red{
+
+    background:#dc3545;
+
+    color:white;
+
+}
+
+
+
+/* ======================================================
+   Responsive
+====================================================== */
+
+
+@media(max-width:900px){
+
+
+.sidebar{
+
+    width:80px;
+
+}
+
+
+.sidebar-header{
+
+    font-size:16px;
+
+}
+
+
+.main{
+
+    margin-left:80px;
+
+    width:calc(100% - 80px);
+
+}
+
+.btn-blue{
+
+    background:#0066ff;
+
+    color:white;
+
+    text-decoration:none;
+
+}

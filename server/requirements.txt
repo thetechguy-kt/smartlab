@@ -1,0 +1,7 @@
+flask
+flask-socketio
+mysql-connector-python
+pandas
+openpyxl
+eventlet
+werkzeug

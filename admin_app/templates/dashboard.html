@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        SmartLab Admin Panel
+    </title>
+
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+
+<body>
+
+
+<div class="wrapper">
+
+
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+
+        <div class="sidebar-header">
+
+            SmartLab
+
+        </div>
+
+
+
+
+        <ul class="sidebar-menu">
+
+
+            <li>
+
+                <a href="{{ url_for('dashboard') }}"
+                   class="active">
+
+                    Dashboard
+
+                </a>
+
+            </li>
+
+
+
+
+            <li>
+
+                <a href="/teacher_entry">
+
+                    Teacher Entry
+
+                </a>
+
+            </li>
+
+
+
+
+
+            <li>
+
+                <a href="/teacher_list">
+
+                    Teacher List
+
+                </a>
+
+            </li>
+
+
+
+
+
+            <li>
+
+                <a href="/active_teachers">
+
+                    Active Teachers
+
+                </a>
+
+            </li>
+
+
+
+
+
+            <li>
+
+                <a href="/disabled_teachers">
+
+                    Disabled Teachers
+
+                </a>
+
+            </li>
+
+
+
+
+
+            <li>
+
+                <a href="/teacher_deletion">
+
+                    Teacher Deletion
+
+                </a>
+
+            </li>
+
+
+
+
+
+            <li>
+
+                <a href="{{ url_for('logout') }}">
+
+                    Logout
+
+                </a>
+
+            </li>
+
+
+
+        </ul>
+
+
+
+    </aside>
+
+
+
+
+
+
+
+    <!-- Main Area -->
+
+    <main class="main">
+
+
+
+
+
+        <!-- Top Bar -->
+
+        <div class="topbar">
+
+
+            <div class="page-title">
+
+                SmartLab Admin Panel
+
+            </div>
+
+
+
+
+            <div class="top-right">
+
+
+                <div class="username">
+
+                    Welcome,
+                    {{ admin }}
+
+                </div>
+
+
+
+
+                <a href="{{ url_for('logout') }}"
+                   class="logout-btn">
+
+                    Logout
+
+                </a>
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+
+
+
+
+        <!-- Content -->
+
+        <div class="content">
+
+
+
+
+
+
+            <!-- Dashboard Cards -->
+
+            <div class="cards">
+
+
+
+
+
+                <div class="card">
+
+
+                    <div class="card-title">
+
+                        Total Teachers
+
+                    </div>
+
+
+                    <div class="card-value">
+
+                        {{ total_teachers }}
+
+                    </div>
+
+
+                </div>
+
+
+
+
+
+
+
+                <div class="card">
+
+
+                    <div class="card-title">
+
+                        Active Teachers
+
+                    </div>
+
+
+                    <div class="card-value">
+
+                        {{ active_teachers }}
+
+                    </div>
+
+
+                </div>
+
+
+
+
+
+
+
+
+                <div class="card">
+
+
+                    <div class="card-title">
+
+                        Disabled Teachers
+
+                    </div>
+
+
+                    <div class="card-value">
+
+                        {{ disabled_teachers }}
+
+                    </div>
+
+
+                </div>
+
+
+
+
+
+
+
+
+                <div class="card">
+
+
+                    <div class="card-title">
+
+                        Teachers Logged In
+
+                    </div>
+
+
+                    <div class="card-value">
+
+                        {{ online_teachers }}
+
+                    </div>
+
+
+                </div>
+
+
+
+
+
+            </div>
+
+
+
+
+
+
+
+
+
+            <!-- Activity Panel -->
+
+
+            <div class="panel">
+
+
+
+                <div class="panel-title">
+
+                    Recent Activity
+
+                </div>
+
+
+
+
+
+                <div class="activity">
+
+				{% if activities %}
+
+					{% for activity in activities %}
+
+						<div class="activity-item">
+
+							<strong>{{ activity.activity }}</strong>
+
+							<br>
+
+							<small>{{ activity.activity_time }}</small>
+
+						</div>
+
+					{% endfor %}
+
+				{% else %}
+
+					No recent activity available.
+
+				{% endif %}
+
+				</div>
+
+
+
+            </div>
+
+
+
+
+
+
+        </div>
+
+
+
+
+
+    </main>
+
+
+
+
+
+</div>
+
+
+
+
+
+<script src="{{ url_for('static', filename='js/script.js') }}">
+</script>
+
+
+
+</body>
+
+</html>

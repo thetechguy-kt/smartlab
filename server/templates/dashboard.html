@@ -1,0 +1,250 @@
+<!-- templates/dashboard.html -->
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>SmartLab Dashboard</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <style>
+    /* ================= TOPBAR ================= */
+
+    .topbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+		width = 100%;
+
+        height: 60px;
+        z-index: 9999;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        padding: 0 20px;
+        box-sizing: border-box;
+
+        background: linear-gradient(90deg, #0f172a, #111827);
+        color: #e5e7eb;
+
+        font-family: "Segoe UI", sans-serif;
+        border-bottom: 1px solid #1f2937;
+    }
+
+    .left {
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .name {
+        color: #38bdf8;
+    }
+
+    .center {
+        font-size: 13px;
+        color: #9ca3af;
+    }
+
+    .logout-btn {
+        background: #ef4444;
+        border: none;
+        color: white;
+        padding: 8px 14px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+    .logout-btn:hover {
+        background: #dc2626;
+        transform: scale(1.05);
+    }
+    </style>
+
+</head>
+
+<body>
+
+<!-- PRO NAVBAR -->
+<div class="topbar">
+
+    <div class="left">
+        Hello, <span class="name">{{ full_name }}</span>
+    </div>
+
+    <div class="center">
+        Logged in at: {{ login_time }} |
+    </div>
+
+    <div class="right">
+        <button class="logout-btn" onclick="logout()">
+            Logout
+        </button>
+    </div>
+
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <h2>SmartLab</h2>
+
+    <button id="dashboardBtn">Dashboard</button>
+
+    <button onclick="window.open('http://192.168.88.141:5001')">
+        Live-Time Monitoring
+    </button>
+
+    <button id="studentEntryBtn">Student Entry</button>
+
+    <button id="studentDeleteBtn">Student Deletion</button>
+
+    <button id="onlineStudentsBtn">Online Students</button>
+
+    <button onclick="window.open('/resync_dashboard')">
+        Resync Dashboard
+    </button>
+
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+    <!-- DASHBOARD -->
+    <div id="dashboardSection">
+
+        <h1>Live Lab Monitoring</h1>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>PC Name</th>
+                    <th>IP Address</th>
+                    <th>Student</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="pcTableBody"></tbody>
+        </table>
+
+    </div>
+
+    <!-- STUDENT ENTRY -->
+    <div id="studentEntrySection" style="display:none;">
+
+        <h1>Student Entry</h1>
+
+        <div class="card">
+
+            <h3>Single Student Add</h3>
+
+            <input type="text" id="grno" placeholder="GR Number">
+            <input type="text" id="studentName" placeholder="Student Name">
+            <input type="password" id="studentPassword" placeholder="Password">
+
+            <button onclick="addStudent()">Add Student</button>
+
+            <div id="addStudentMsg"></div>
+
+        </div>
+
+        <br>
+
+        <div class="card">
+
+            <h3>Bulk Import</h3>
+
+            <button onclick="downloadTemplate()">Download Sample Excel</button>
+
+            <br><br>
+
+            <input type="file" id="excelFile">
+
+            <button onclick="bulkImport()">Import Excel</button>
+
+            <div id="importResult"></div>
+
+        </div>
+
+        <br>
+
+        <div class="card">
+
+            <h3>Students List</h3>
+
+            <input type="text" id="studentSearch" placeholder="Search Students">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>GRNO</th>
+                        <th>Name</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentTableBody"></tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- DELETE STUDENT -->
+    <div id="studentDeleteSection" style="display:none;">
+
+        <h1>Student Deletion</h1>
+
+        <div class="card">
+
+            <input type="text" id="deleteGrno" placeholder="Enter GR Number">
+
+            <button onclick="deleteStudent()">Delete Student</button>
+
+        </div>
+
+    </div>
+
+    <!-- ONLINE STUDENTS -->
+    <div id="onlineStudentsSection" style="display:none;">
+
+        <h1>Online Students</h1>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>GRNO</th>
+                    <th>Name</th>
+                    <th>IP</th>
+                    <th>PC Name</th>
+                    <th>Login Time</th>
+                </tr>
+            </thead>
+
+            <tbody id="onlineTableBody"></tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script src="/static/js/socketio-mainjs.js"></script>
+<script src="/static/js/dashboard.js"></script>
+
+<script>
+function logout() {
+    window.location.href = "http://192.168.88.141/logout";
+}
+</script>
+
+</body>
+</html>

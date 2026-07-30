@@ -1,0 +1,124 @@
+#include <Wire.h>
+#include <SPI.h>
+#include <Adafruit_PN532.h>
+#include <LiquidCrystal_I2C.h>
+
+#define PN532_SS 10
+
+Adafruit_PN532 nfc(PN532_SS);
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+String text = "Please Tap NFC Card     ";
+int scroll = 0;
+
+unsigned long lcdTimer = 0;
+unsigned long nfcTimer = 0;
+unsigned long lastActivityTimer = 0; // Tracks last card scan time
+
+const unsigned long BACKLIGHT_TIMEOUT = 10000; // 10 seconds in milliseconds
+bool backlightOn = true;
+
+void setup() {
+  Serial.begin(9600);
+
+  lcd.init();
+  lcd.backlight();
+
+  SPI.begin();
+  nfc.begin();
+
+  uint32_t version = nfc.getFirmwareVersion();
+
+  if (!version) {
+    lcd.clear();
+    lcd.print("PN532 ERROR");
+    while (1);
+  }
+
+  nfc.SAMConfig();
+  nfc.setPassiveActivationRetries(0xFF); // Non-blocking NFC reads
+
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print("SmartLab NFC");
+
+  lastActivityTimer = millis(); // Initialize activity timer on boot
+}
+
+void loop() {
+
+  // =====================
+  // BACKLIGHT TIMEOUT CHECK
+  // =====================
+  if (backlightOn && (millis() - lastActivityTimer >= BACKLIGHT_TIMEOUT)) {
+    lcd.noBacklight();
+    backlightOn = false;
+  }
+
+  // =====================
+  // LCD MARQUEE
+  // =====================
+  if (millis() - lcdTimer > 250) {
+    lcdTimer = millis();
+
+    lcd.setCursor(0, 1);
+
+    for (int i = 0; i < 16; i++) {
+      int index = (scroll + i) % text.length();
+      lcd.write(text[index]);
+    }
+
+    scroll = (scroll + 1) % text.length();
+  }
+
+  // =====================
+  // NFC CHECK
+  // =====================
+  if (millis() - nfcTimer > 200) {
+    nfcTimer = millis();
+
+    uint8_t uid[7];
+    uint8_t uidLength;
+
+    bool card = nfc.readPassiveTargetID(PN532_MIFARE_ISO14443A, uid, &uidLength, 50);
+
+    if (card) {
+      // Turn backlight on immediately if it was off
+      if (!backlightOn) {
+        lcd.backlight();
+        backlightOn = true;
+      }
+      
+      // Reset activity timer on successful card tap
+      lastActivityTimer = millis();
+
+      String uidString = "";
+
+      for (int i = 0; i < uidLength; i++) {
+        if (uid[i] < 0x10) {
+          uidString += "0";
+        }
+        uidString += String(uid[i], HEX);
+      }
+
+      uidString.toUpperCase();
+
+      Serial.println(uidString);
+
+      lcd.clear();
+      lcd.setCursor(0, 0);
+      lcd.print("NFC Detected!");
+
+      delay(3000);
+
+      lcd.clear();
+      lcd.setCursor(0, 0);
+      lcd.print("SmartLab NFC");
+
+      scroll = 0;
+
+      // Update timer again after delay so user gets full 10s from now
+      lastActivityTimer = millis();
+    }
+  }
+}

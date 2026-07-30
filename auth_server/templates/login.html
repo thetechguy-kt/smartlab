@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>SmartLab Auth</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="login-container">
+
+
+    <div class="login-box">
+
+
+        <h2>
+            SmartLab Authentication
+        </h2>
+
+
+        <p class="subtitle">
+            Teacher Login
+        </p>
+
+
+
+        {% if error %}
+
+        <div class="error-box">
+
+            {{ error }}
+
+        </div>
+
+        {% endif %}
+
+
+
+
+        <form method="POST" action="/login">
+
+
+            <label>
+                Username
+            </label>
+
+
+            <input 
+            type="text" 
+            name="username"
+            placeholder="Enter username"
+            >
+
+
+
+            <label>
+                Password
+            </label>
+
+
+            <input 
+            type="password"
+            name="password"
+            placeholder="Enter password"
+            >
+
+
+
+            <button type="submit">
+                Login
+            </button>
+
+
+        </form>
+
+
+
+        <button 
+        type="button"
+        id="nfcLoginBtn">
+
+            NFC Login
+
+        </button>
+
+
+
+    </div>
+
+
+</div>
+
+
+
+
+
+<!-- NFC MODAL -->
+
+<div id="nfcModal" class="nfc-modal">
+
+
+    <div class="nfc-box">
+
+
+        <h3>
+            NFC Login
+        </h3>
+
+
+        <p>
+            Please tap your NFC card
+        </p>
+
+
+        <button 
+        type="button"
+        id="cancelNfcBtn">
+
+            Cancel
+
+        </button>
+
+
+    </div>
+
+
+</div>
+
+
+
+
+
+<script src="/static/js/login.js"></script>
+
+
+</body>
+
+</html>
